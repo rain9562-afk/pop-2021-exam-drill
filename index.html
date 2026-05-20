@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>POP 2021 Exam Drill</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell" aria-live="polite">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="img">
+              <path d="M12 2.6 19.5 5.8v5.7c0 4.8-3.1 8.9-7.5 10-4.4-1.1-7.5-5.2-7.5-10V5.8L12 2.6Z" />
+              <path d="M8.2 12.2h7.6M12 8.4V16" />
+            </svg>
+          </span>
+          <div>
+            <h1>POP 2021 Exam Drill</h1>
+            <p>Revised PNP Operational Procedures 2021</p>
+          </div>
+        </div>
+        <button class="icon-button" id="restartButton" type="button" title="Restart exam" aria-label="Restart exam">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 12a8 8 0 1 1-2.3-5.6" />
+            <path d="M20 4.5v5h-5" />
+          </svg>
+        </button>
+      </header>
+
+      <section class="metrics" aria-label="Exam status">
+        <div class="metric">
+          <span>Progress</span>
+          <strong id="progressMetric">0 / 50</strong>
+        </div>
+        <div class="metric">
+          <span>Score</span>
+          <strong id="scoreMetric">0</strong>
+        </div>
+        <div class="metric">
+          <span>Passing Score</span>
+          <strong>45</strong>
+        </div>
+        <div class="metric">
+          <span>Question Bank</span>
+          <strong id="bankMetric">0</strong>
+        </div>
+      </section>
+
+      <div class="progress-track" aria-hidden="true">
+        <div id="progressFill"></div>
+      </div>
+
+      <section class="start-panel" id="startPanel">
+        <div class="start-copy">
+          <h2>50 randomized multiple-choice questions</h2>
+          <p>Answer choices are labeled A, B, C, and D. The exam auto-finishes as soon as you reach 45 correct answers.</p>
+        </div>
+        <button class="primary-button" id="startButton" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 5v14l11-7-11-7Z" />
+          </svg>
+          Start Exam
+        </button>
+      </section>
+
+      <section class="exam-grid hidden" id="examPanel">
+        <article class="question-panel">
+          <div class="question-head">
+            <span id="questionNumber">Question 1 of 50</span>
+            <span id="sourceTag">POP 2021</span>
+          </div>
+          <h2 id="questionText"></h2>
+          <div class="choices" id="choices"></div>
+          <div class="feedback hidden" id="feedback"></div>
+          <div class="actions">
+            <button class="ghost-button" id="nextButton" type="button" disabled>
+              Next Item
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" />
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <aside class="status-rail" aria-label="Attempt details">
+          <div class="rail-block">
+            <span>Remaining</span>
+            <strong id="remainingMetric">50</strong>
+          </div>
+          <div class="rail-block">
+            <span>Needed to Pass</span>
+            <strong id="neededMetric">45</strong>
+          </div>
+          <div class="rail-block">
+            <span>Possible Score</span>
+            <strong id="possibleMetric">50</strong>
+          </div>
+          <div class="rail-note">
+            <span>Scope</span>
+            <p>Questions are based only on the Revised PNP Operational Procedures (POP) 2021 manual.</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="result-panel hidden" id="resultPanel">
+        <div class="result-main">
+          <span class="result-badge" id="resultBadge">Passed</span>
+          <h2 id="resultTitle">You passed score 45 out of 50.</h2>
+          <p id="resultDetail"></p>
+          <div class="result-stats">
+            <div>
+              <span>Final Score</span>
+              <strong id="finalScore">45 / 50</strong>
+            </div>
+            <div>
+              <span>Answered</span>
+              <strong id="answeredMetric">45</strong>
+            </div>
+            <div>
+              <span>Best Saved</span>
+              <strong id="bestMetric">0</strong>
+            </div>
+          </div>
+          <button class="primary-button" id="retakeButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 12a8 8 0 1 1-2.3-5.6" />
+              <path d="M20 4.5v5h-5" />
+            </svg>
+            Retake Random Exam
+          </button>
+        </div>
+        <div class="review-list" id="reviewList"></div>
+      </section>
+    </main>
+
+    <script src="exam-rules.js"></script>
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
