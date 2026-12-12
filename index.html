@@ -29,6 +29,12 @@
         </button>
       </header>
 
+      <nav class="exam-tabs" aria-label="Exam coverage">
+        <button class="exam-tab active" type="button" data-exam="core">POP 2021 Core Exam</button>
+        <button class="exam-tab" type="button" data-exam="specialized">Specialized Operations</button>
+        <button class="exam-tab" type="button" data-exam="checkpoint">Checkpoint &amp; Firearms</button>
+      </nav>
+
       <section class="metrics" aria-label="Exam status">
         <div class="metric">
           <span>Progress</span>
@@ -54,8 +60,9 @@
 
       <section class="start-panel" id="startPanel">
         <div class="start-copy">
-          <h2>50 randomized multiple-choice questions</h2>
-          <p>Answer choices are labeled A, B, C, and D. The exam auto-finishes as soon as you reach 45 correct answers.</p>
+          <span class="coverage-label" id="coverageLabel">POP 2021 Core Coverage</span>
+          <h2 id="startTitle">50 randomized multiple-choice questions</h2>
+          <p id="coverageDescription">Answer choices are labeled A, B, C, and D. The exam auto-finishes as soon as you reach 45 correct answers.</p>
         </div>
         <button class="primary-button" id="startButton" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -138,6 +145,7 @@
 
     <script src="exam-rules.js"></script>
     <script src="questions.js"></script>
+    <script src="checkpoint-questions.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

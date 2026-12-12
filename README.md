@@ -2,7 +2,7 @@
 
 A static 50-item randomized multiple-choice exam site based only on the Revised PNP Operational Procedures (POP) 2021 manual.
 
-Open `index.html` in a browser to use it. Retaking the exam draws another randomized 50-question set from the 335-item bank in `questions.js`, including the added 60 easy, 60 medium, and 60 hard POP 2021 questions.
+Open `index.html` in a browser to use it. The site has three exam tabs: the full POP 2021 Core Exam, Specialized Operations coverage, and the provided Checkpoint & Firearms review with 100 questions covering checkpoints, force continuum, and use of firearms. Each attempt draws a randomized 50-question set.
 
 Rules implemented:
 

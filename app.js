@@ -1,11 +1,35 @@
 const STORAGE_KEY = "pop2021ExamBestScore";
 const { examLength: EXAM_LENGTH, passingScore: PASSING_SCORE } = window.POP_EXAM_RULES;
+const EXAM_MODES = {
+  core: {
+    label: "POP 2021 Core Exam",
+    coverage: "POP 2021 Core Coverage",
+    description: "The full mixed Revised PNP Operational Procedures 2021 question bank.",
+    getPool: () => window.POP_QUESTIONS,
+  },
+  specialized: {
+    label: "Specialized Operations",
+    coverage: "POP 2021 Specialized Operations Coverage",
+    description: "High-risk stops, roadblocks, major events, VAWC and children, media/PCR, and glossary coverage.",
+    getPool: () => window.POP_QUESTIONS.filter((question) => ["2.2", "2.3", "2.4", "2.5", "2.6", "5.1", "5.2", "6.8", "7.3", "Glossary"].some((term) => question.source.includes(term))),
+  },
+  checkpoint: {
+    label: "Checkpoint & Firearms",
+    coverage: "Provided POP Checkpoint Review",
+    description: "100 provided questions covering checkpoints, force continuum, and use of firearms.",
+    getPool: () => window.POP_CHECKPOINT_QUESTIONS,
+  },
+};
 
 const elements = {
   startPanel: document.getElementById("startPanel"),
   examPanel: document.getElementById("examPanel"),
   resultPanel: document.getElementById("resultPanel"),
   startButton: document.getElementById("startButton"),
+  examTabs: [...document.querySelectorAll(".exam-tab")],
+  coverageLabel: document.getElementById("coverageLabel"),
+  startTitle: document.getElementById("startTitle"),
+  coverageDescription: document.getElementById("coverageDescription"),
   retakeButton: document.getElementById("retakeButton"),
   restartButton: document.getElementById("restartButton"),
   nextButton: document.getElementById("nextButton"),
@@ -36,7 +60,32 @@ const state = {
   score: 0,
   answered: 0,
   finished: false,
+  examMode: "core",
 };
+
+function activeMode() {
+  return EXAM_MODES[state.examMode];
+}
+
+function activePool() {
+  return activeMode().getPool();
+}
+
+function updateModeUI() {
+  const mode = activeMode();
+  const pool = activePool();
+  elements.examTabs.forEach((tab) => tab.classList.toggle("active", tab.dataset.exam === state.examMode));
+  elements.coverageLabel.textContent = mode.coverage;
+  elements.startTitle.textContent = `50 randomized questions: ${mode.label}`;
+  elements.coverageDescription.textContent = `${mode.description} Answer choices are labeled A, B, C, and D. The exam auto-finishes at 45 correct answers.`;
+  elements.bankMetric.textContent = String(pool.length);
+}
+
+function setExamMode(mode) {
+  if (!EXAM_MODES[mode] || !state.startPanelVisible) return;
+  state.examMode = mode;
+  updateModeUI();
+}
 
 function shuffle(items) {
   const copy = [...items];
@@ -71,7 +120,10 @@ function saveBest(score) {
 }
 
 function startExam() {
-  state.attempt = shuffle(window.POP_QUESTIONS).slice(0, EXAM_LENGTH).map(prepareQuestion);
+  const pool = activePool();
+  if (pool.length < EXAM_LENGTH) return;
+  state.startPanelVisible = false;
+  state.attempt = shuffle(pool).slice(0, EXAM_LENGTH).map(prepareQuestion);
   state.current = 0;
   state.score = 0;
   state.answered = 0;
@@ -238,6 +290,8 @@ function resetToStart() {
   state.current = 0;
   state.score = 0;
   state.answered = 0;
+  state.startPanelVisible = true;
+  updateModeUI();
   updateMetrics();
 }
 
@@ -245,7 +299,9 @@ elements.startButton.addEventListener("click", startExam);
 elements.retakeButton.addEventListener("click", startExam);
 elements.restartButton.addEventListener("click", resetToStart);
 elements.nextButton.addEventListener("click", nextQuestion);
+elements.examTabs.forEach((tab) => tab.addEventListener("click", () => setExamMode(tab.dataset.exam)));
 
-elements.bankMetric.textContent = String(window.POP_QUESTIONS.length);
+state.startPanelVisible = true;
+updateModeUI();
 elements.bestMetric.textContent = String(bestScore());
 updateMetrics();

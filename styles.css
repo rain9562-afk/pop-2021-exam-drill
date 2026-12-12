@@ -50,6 +50,7 @@ button:focus-visible {
 }
 
 .topbar,
+.exam-tabs,
 .metrics,
 .question-panel,
 .status-rail,
@@ -202,6 +203,37 @@ h1 {
   box-shadow: var(--shadow);
 }
 
+.exam-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px 0;
+  border: 1px solid var(--line);
+  border-top: 0;
+  background: #fff;
+}
+
+.exam-tab {
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-bottom: 3px solid transparent;
+  border-radius: 6px 6px 0 0;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.exam-tab:hover {
+  background: var(--surface-strong);
+  color: var(--navy);
+}
+
+.exam-tab.active {
+  border-bottom-color: var(--gold);
+  color: var(--navy);
+  background: #f8fbff;
+}
+
 .metric {
   padding: 15px 16px;
   background: linear-gradient(180deg, #fff, var(--surface-wash));
@@ -260,6 +292,16 @@ h1 {
   line-height: 1.08;
   max-width: 700px;
   letter-spacing: 0;
+}
+
+.coverage-label {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--navy);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .start-copy p {
@@ -545,6 +587,15 @@ h1 {
 
   .metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .exam-tabs {
+    overflow-x: auto;
+  }
+
+  .exam-tab {
+    flex: 0 0 auto;
+    font-size: 0.84rem;
   }
 
   .start-panel,
